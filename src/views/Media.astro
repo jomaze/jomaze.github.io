@@ -1,0 +1,102 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Screen from '../components/art/Screen.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, bookingHref } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const a = c.areas.media;
+const p = c.mediaPage;
+const icons = ['question', 'compass', 'phi', 'film', 'eye'] as const;
+---
+<PageHero eyebrow={p.eyebrow} title={a.title} lead={a.text[0]}>
+  <div class="btn-row">
+    <a class="btn btn--primary" href={bookingHref(lang)}>{c.cta.book}</a>
+    <a class="btn btn--ghost" href={route('workshops', lang)}>{c.cta.workshops}</a>
+  </div>
+  <Screen slot="art" />
+</PageHero>
+
+<section class="section section--surface">
+  <div class="narrow center">
+    <p class="statement display">{a.text[1]}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="center">{p.integratesTitle}</h2>
+    <p class="center lead">{a.integrates}</p>
+    <ul class="pillars" role="list">
+      {a.topics.map((x, i) => (
+        <li class="card">
+          <Icon name={icons[i]} size={48} class="pillar-icon" />
+          <span class="display">{x}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container grid-2">
+    <div>
+      <h2>{p.whyTitle}</h2>
+      {p.why.map((x) => <p>{x}</p>)}
+      <a class="link-arrow" href={route('about', lang)}>{c.cta.about}</a>
+    </div>
+    <blockquote class="quote">{c.about.quote}</blockquote>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .statement {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.35;
+    margin: 0;
+  }
+  .lead {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+  .pillars {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+  .pillars li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .pillars :global(.pillar-icon) {
+    color: var(--accent);
+  }
+  .pillars .display {
+    font-size: 1.3rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+  @media (max-width: 1000px) {
+    .pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

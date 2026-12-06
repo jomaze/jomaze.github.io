@@ -1,0 +1,27 @@
+{
+  "name": "jomaze-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jomaze · Filosofía, narrativa y pensamiento crítico · Static website (Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource/open-sans": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

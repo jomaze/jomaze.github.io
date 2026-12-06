@@ -1,0 +1,44 @@
+---
+/** Hero illustration: a film camera on a tripod, its body marked with Φ. */
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg class={className} viewBox="0 0 520 520" role="img" aria-hidden="true">
+  <path fill="var(--blob-peach)" d="M318 48c66-8 132 26 148 90 16 62-20 118-74 144-58 28-138 18-176-30-38-50-24-118 18-160 22-22 50-40 84-44Z" />
+  <path fill="var(--blob-blue)" d="M66 318c24-42 86-52 118-20 34 34 28 96-12 124-38 26-96 16-114-24-10-24-6-54 8-80Z" />
+  <circle cx="440" cy="404" r="38" fill="var(--blob-sand)" />
+  <g fill="none" stroke="#2b241c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- reels -->
+    <circle cx="206" cy="178" r="60" />
+    <circle cx="206" cy="178" r="8" />
+    <circle cx="206" cy="146" r="12" />
+    <circle cx="238" cy="178" r="12" />
+    <circle cx="206" cy="210" r="12" />
+    <circle cx="174" cy="178" r="12" />
+    <circle cx="322" cy="192" r="47" />
+    <circle cx="322" cy="192" r="7" />
+    <circle cx="322" cy="166" r="9.5" />
+    <circle cx="348" cy="192" r="9.5" />
+    <circle cx="322" cy="218" r="9.5" />
+    <circle cx="296" cy="192" r="9.5" />
+    <!-- film tail -->
+    <path d="M150 196c-40 14-72 2-84-24-10-22-34-32-54-18" />
+    <path d="M150 216c-46 16-84 0-98-26-8-14-20-20-32-16" stroke-width="2" stroke-dasharray="3 9" />
+    <!-- body -->
+    <rect x="150" y="246" width="214" height="132" rx="16" />
+    <rect x="118" y="282" width="32" height="38" rx="5" />
+    <path d="M364 284 438 252v124l-74-32" />
+    <path d="M438 270h12M438 358h12" />
+    <path d="M318 276h26M318 296h26" stroke-width="2.4" />
+    <!-- tripod -->
+    <path d="M230 378h50v16h-50z" />
+    <path d="M255 394 198 492M255 394l57 98M255 394v102" />
+    <!-- sprig -->
+    <path d="M470 498c-6-40 0-78 22-112" />
+    <path d="M472 456c-20-4-34-18-38-36 20 2 34 16 38 36ZM478 424c16-10 24-26 22-44-16 8-24 24-22 44Z" />
+  </g>
+  <g fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+    <circle cx="246" cy="312" r="34" />
+    <path d="M246 264v96" />
+  </g>
+</svg>

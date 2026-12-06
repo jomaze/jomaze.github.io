@@ -1,0 +1,67 @@
+---
+import { t } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  limit?: number;
+}
+const { lang, limit } = Astro.props;
+const c = t(lang);
+const items = limit ? c.faq.items.slice(0, limit) : c.faq.items;
+---
+<div class="faq">
+  {items.map(([q, a], i) => (
+    <details open={i === 0 && !!limit}>
+      <summary>{q}</summary>
+      <div class="answer">
+        <p>{a}</p>
+        {i === c.faq.items.length - 1 && (
+          <p><a class="link-arrow" href={route('recordings', lang)}>{c.faq.recordingsLink}</a></p>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: '+';
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    width: 1rem;
+    flex: none;
+    color: var(--accent-deep);
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::before {
+    content: '–';
+  }
+  .answer {
+    padding: 0 0 1.2rem 2rem;
+  }
+  .answer p:last-child {
+    margin-bottom: 0;
+  }
+</style>

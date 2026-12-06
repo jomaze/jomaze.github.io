@@ -1,0 +1,145 @@
+---
+import { t, bookingHref } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  full?: boolean;
+}
+const { lang, full = false } = Astro.props;
+const c = t(lang);
+const f = c.fees;
+---
+<div class="fees">
+  <div class="cards">
+    {f.items.map((item) => (
+      <article class:list={['card', 'fee', { featured: 'featured' in item && item.featured }]}>
+        <h3>{item.name}</h3>
+        <p class="detail">{item.detail}</p>
+        <dl class="prices">
+          <div>
+            <dt>{f.europe}</dt>
+            <dd class="price">{item.eur}</dd>
+          </div>
+          <div>
+            <dt>{f.mexico}</dt>
+            <dd class="price price--alt">{item.mxn}</dd>
+          </div>
+        </dl>
+        {item.note && <p class="fee-note">{item.note}</p>}
+      </article>
+    ))}
+  </div>
+
+  <div class="extras">
+    <div class="extra">
+      <h3>{f.freeName}</h3>
+      <p>{f.freeDetail} · <strong>{f.freePrice}</strong></p>
+      <a class="link-arrow" href={bookingHref(lang)}>{c.cta.book}</a>
+    </div>
+    <div class="extra">
+      <h3>{f.inPersonName}</h3>
+      <p><strong>{f.inPersonPrice}</strong> · {f.inPersonNote}</p>
+      <a class="link-arrow" href={route('workshops', lang)}>{c.cta.workshops}</a>
+    </div>
+  </div>
+
+  {full && (
+    <div class="payment">
+      <h3>{f.paymentTitle}</h3>
+      <p>{f.payment}</p>
+      <p><a class="link-arrow" href={route('terms', lang)}>{f.termsLink}</a></p>
+    </div>
+  )}
+</div>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+  .fee {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .fee h3 {
+    font-size: 1.55rem;
+    margin-bottom: 0.3rem;
+  }
+  .detail {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 1.4rem;
+  }
+  .featured {
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .prices {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .prices div {
+    display: grid;
+    gap: 0.1rem;
+  }
+  dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  dd {
+    margin: 0;
+  }
+  .price {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .price--alt {
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+  .fee-note {
+    margin: 1.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--accent-deep);
+  }
+  .extras {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+  }
+  .extra {
+    border: 1px solid var(--line);
+    padding: 1.6rem 1.8rem;
+  }
+  .extra h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+  .extra p {
+    margin-bottom: 0.9rem;
+  }
+  .payment {
+    margin-top: 3rem;
+    max-width: 46rem;
+  }
+  .payment h3 {
+    font-size: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .cards,
+    .extras {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

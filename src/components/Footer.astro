@@ -1,0 +1,149 @@
+---
+import Logo from './Logo.astro';
+import { t, mailHref } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+import { SITE } from '../config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div class="brand">
+      <Logo href={route('home', lang)} label={`Jomaze · ${c.nav.home}`} inverse />
+      <p>{c.footer.about}</p>
+    </div>
+
+    <nav aria-label={c.footer.explore}>
+      <h2 class="col-title">{c.footer.explore}</h2>
+      <ul>
+        <li><a href={route('practice', lang)}>{c.nav.practice}</a></li>
+        <li><a href={route('media', lang)}>{c.nav.mediaShort}</a></li>
+        <li><a href={route('workshops', lang)}>{c.nav.workshops}</a></li>
+        <li><a href={route('fees', lang)}>{c.nav.fees}</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label={c.footer.practice}>
+      <h2 class="col-title">{c.footer.practice}</h2>
+      <ul>
+        <li><a href={route('about', lang)}>{c.nav.about}</a></li>
+        <li><a href={route('approach', lang)}>{c.nav.approach}</a></li>
+        <li><a href={route('faq', lang)}>{c.nav.faq}</a></li>
+        <li><a href={route('contact', lang)}>{c.nav.contact}</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="col-title">{c.footer.contact}</h2>
+      <ul class="contact">
+        <li><span class="label">{c.footer.emailLabel}</span><a href={mailHref()}>{SITE.email}</a></li>
+        <li><span class="label">{c.footer.locationLabel}</span>{c.footer.location}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container disclaimer">
+    <p>{c.disclaimer}</p>
+  </div>
+
+  <div class="container bottom">
+    <p>© {year} {SITE.person} · Jomaze. {c.footer.rights}</p>
+    <nav aria-label={c.footer.legal}>
+      <ul>
+        <li><a href={route('impressum', lang)}>{c.footer.impressum}</a></li>
+        <li><a href={route('privacy', lang)}>{c.footer.privacy}</a></li>
+        <li><a href={route('terms', lang)}>{c.footer.terms}</a></li>
+        <li><a href={route('recordings', lang)}>{c.footer.recordings}</a></li>
+        <li><a href={route('contact', lang)}>{c.footer.contact}</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--footer);
+    color: var(--footer-text);
+    padding-top: clamp(4rem, 7vw, 6rem);
+    font-size: 0.94rem;
+  }
+  .site-footer a {
+    color: var(--footer-text);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: var(--accent);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+  }
+  .brand p {
+    margin-top: 1.4rem;
+    max-width: 22rem;
+  }
+  .col-title {
+    font-size: 1.25rem;
+    color: var(--surface);
+    margin: 0.4rem 0 1.2rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .contact li {
+    display: grid;
+  }
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8f8778;
+  }
+  .disclaimer {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: #a39b8c;
+  }
+  .disclaimer p {
+    max-width: 56rem;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.6rem 2.4rem;
+    font-size: 0.82rem;
+    color: #a39b8c;
+  }
+  .bottom p {
+    margin: 0;
+  }
+  .bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+  @media (max-width: 960px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

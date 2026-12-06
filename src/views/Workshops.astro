@@ -1,0 +1,129 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, mailHref } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const w = c.workshops;
+const icons = ['music', 'film', 'eye', 'ear'] as const;
+---
+<PageHero eyebrow={w.eyebrow} title={w.h1} lead={w.intro}>
+  <div class="btn-row">
+    <a class="btn btn--primary" href="#proximos">{c.cta.workshops}</a>
+    <a class="btn btn--ghost" href={route('fees', lang)}>{c.cta.fees}</a>
+  </div>
+</PageHero>
+
+<section class="section section--surface">
+  <div class="container">
+    <h2>{w.topicsTitle}</h2>
+    <ul class="topics" role="list">
+      {w.topics.map((topic, i) => (
+        <li class="card">
+          <Icon name={icons[i]} size={48} class="topic-icon" />
+          <span class="display">{topic}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container feature">
+    <div>
+      <span class="eyebrow">{w.featureEyebrow}</span>
+      <h2>{w.featureTitle}</h2>
+    </div>
+    <div class="prose">
+      {w.feature.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="proximos">
+  <div class="container grid-2 upcoming">
+    <div>
+      <h2>{w.upcomingTitle}</h2>
+      <p class="lead">{w.upcoming}</p>
+      <div class="btn-row">
+        <a class="btn btn--dark" href={mailHref()}>{c.cta.write}</a>
+      </div>
+    </div>
+    <div class="card in-person">
+      <Icon name="pin" size={44} class="topic-icon" />
+      <h3>{w.inPersonTitle}</h3>
+      <p>{w.inPerson}</p>
+      <p class="price-line">{c.fees.inPersonPrice} · {c.fees.items[2].name}: {c.fees.items[2].eur} / {c.fees.items[2].mxn}</p>
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .topics {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+  .topics li {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .topics .display {
+    font-size: 1.3rem;
+    line-height: 1.35;
+    margin: 0;
+  }
+  :global(.topic-icon) {
+    color: var(--accent);
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .feature .prose p:first-child::first-letter {
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    float: left;
+    line-height: 0.9;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--accent-deep);
+  }
+  .upcoming {
+    align-items: start;
+  }
+  .in-person h3 {
+    margin-top: 1rem;
+  }
+  .price-line {
+    font-size: 0.9rem;
+    color: var(--accent-deep);
+    margin: 0;
+  }
+  @media (max-width: 1000px) {
+    .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .feature {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .topics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

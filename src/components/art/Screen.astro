@@ -1,0 +1,19 @@
+---
+/** A screen with a story playing, and a paper boat: children, images and play. */
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg class={className} viewBox="0 0 420 330" role="img" aria-hidden="true">
+  <path fill="var(--blob-sand)" d="M120 30c60-18 150 0 176 50 26 48-4 112-62 130-60 18-150 4-176-48-22-46 8-112 62-132Z" opacity=".85" />
+  <circle cx="92" cy="268" r="46" fill="var(--blob-blue)" />
+  <g fill="none" stroke="#2b241c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="104" y="54" width="232" height="160" rx="14" />
+    <path d="M196 214l-14 38h76l-14-38M166 252h108" />
+    <path d="M336 104c30 0 50 14 54 40 4 28-18 40-16 66 2 22 18 34 34 38" />
+    <path d="M336 128c22 2 32 12 34 30 2 22-18 34-16 60 2 26 20 42 42 48" />
+    <path d="M30 262h128l-24 34H54Z" />
+    <path d="M96 262v-74l46 66" />
+    <path d="M374 42v30M359 57h30" stroke-width="2.4" />
+  </g>
+  <path d="M198 106l52 28-52 28Z" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" />
+</svg>

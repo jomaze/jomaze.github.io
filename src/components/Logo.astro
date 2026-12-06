@@ -1,0 +1,50 @@
+---
+/** Jomaze mark: a film camera whose body carries the Greek letter Φ ("Narrativa y mirada"). */
+interface Props {
+  href: string;
+  label: string;
+  inverse?: boolean;
+}
+const { href, label, inverse = false } = Astro.props;
+---
+<a class:list={['logo', { inverse }]} href={href} aria-label={label}>
+  <svg class="mark" viewBox="0 0 56 44" width="46" height="36" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="15.5" cy="10.5" r="8" />
+      <circle cx="15.5" cy="10.5" r="1.6" />
+      <circle cx="31" cy="12" r="6.5" />
+      <circle cx="31" cy="12" r="1.4" />
+      <rect x="5" y="19" width="33" height="19" rx="3" />
+      <path d="M38 24.5 48.5 19.5v18.5L38 33" />
+    </g>
+    <g fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="19.5" cy="28.5" r="5.2" />
+      <path d="M19.5 21.4v14.2" />
+    </g>
+  </svg>
+  <span class="word">Jomaze</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo.inverse {
+    color: var(--surface);
+  }
+  .word {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .word::after {
+    content: '.';
+    color: var(--accent);
+  }
+</style>

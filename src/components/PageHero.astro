@@ -1,0 +1,34 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+const hasArt = Astro.slots.has('art');
+---
+<section class="page-hero">
+  <div class:list={['container', { 'grid-2': hasArt }]}>
+    <div class="above">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {hasArt && <div class="art above"><slot name="art" /></div>}
+  </div>
+</section>
+
+<style>
+  .art {
+    max-width: 440px;
+    justify-self: end;
+    width: 100%;
+  }
+  @media (max-width: 860px) {
+    .art {
+      justify-self: start;
+      max-width: 320px;
+    }
+  }
+</style>

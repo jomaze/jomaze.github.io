@@ -1,0 +1,65 @@
+---
+import { t, bookingHref, mailHref } from '../i18n';
+import type { Lang } from '../i18n/routes';
+import Sprig from './art/Sprig.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang);
+---
+<section class="cta section--surface">
+  <Sprig class="deco sprig" blob="var(--blob-peach)" />
+  <div class="container inner above">
+    <h2>{c.home.contactTitle}</h2>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={bookingHref(lang)}>{c.cta.book}</a>
+      <a class="btn btn--ghost" href={mailHref()}>{c.cta.write}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4rem, 7vw, 6rem);
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) auto;
+    gap: 2rem 4rem;
+    align-items: center;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    max-width: 44rem;
+  }
+  .btn-row {
+    margin: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cta :global(.sprig) {
+    width: 170px;
+    right: 2%;
+    bottom: -70px;
+    opacity: 0.5;
+  }
+  @media (max-width: 900px) {
+    .cta :global(.sprig) {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+    .btn-row {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+</style>

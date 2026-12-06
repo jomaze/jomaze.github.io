@@ -1,0 +1,72 @@
+---
+import Dialogue from './art/Dialogue.astro';
+import Screen from './art/Screen.astro';
+import { t } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang);
+const a = c.areas;
+---
+<div class="areas">
+  <article class="card area">
+    <Dialogue class="area-art" />
+    <h3><a href={route('practice', lang)}>{a.practice.title}</a></h3>
+    <p>{a.practice.text[0]}</p>
+    <ul class="chips">{a.practice.topics.map((x) => <li>{x}</li>)}</ul>
+    <a class="link-arrow more" href={route('practice', lang)} aria-hidden="true" tabindex="-1">{c.cta.more}</a>
+  </article>
+  <article class="card area">
+    <Screen class="area-art" />
+    <h3><a href={route('media', lang)}>{a.media.title}</a></h3>
+    <p>{a.media.text[0]}</p>
+    <ul class="chips">{a.media.topics.map((x) => <li>{x}</li>)}</ul>
+    <a class="link-arrow more" href={route('media', lang)} aria-hidden="true" tabindex="-1">{c.cta.more}</a>
+  </article>
+</div>
+
+<style>
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+  }
+  .area {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .area :global(.area-art) {
+    width: min(300px, 80%);
+    margin: 0 auto 1.8rem;
+  }
+  h3 {
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .chips {
+    margin-bottom: 2rem;
+  }
+  .more {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .area:hover .more {
+    color: var(--accent-deep);
+  }
+  @media (max-width: 860px) {
+    .areas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

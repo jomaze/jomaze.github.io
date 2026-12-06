@@ -1,0 +1,112 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Dialogue from '../components/art/Dialogue.astro';
+import Icon from '../components/Icon.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, bookingHref } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const a = c.areas.practice;
+const p = c.practicePage;
+const formatIcons = ['clock', 'compass', 'globe'] as const;
+---
+<PageHero eyebrow={p.eyebrow} title={a.title} lead={a.text[0]}>
+  <div class="btn-row">
+    <a class="btn btn--primary" href={bookingHref(lang)}>{c.cta.book}</a>
+    <a class="btn btn--ghost" href={route('fees', lang)}>{c.cta.fees}</a>
+  </div>
+  <Dialogue slot="art" />
+</PageHero>
+
+<section class="section section--surface">
+  <div class="container grid-2 top">
+    <div>
+      <p class="lead">{a.text[1]}</p>
+      <ul class="chips">{a.topics.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="h3">{p.whyTitle}</h2>
+      <p>{p.why}</p>
+      <a class="link-arrow" href={route('about', lang)}>{c.cta.about}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>{p.formatTitle}</h2>
+    <ul class="format" role="list">
+      {p.format.map(([title, text], i) => (
+        <li class="card">
+          <Icon name={formatIcons[i]} size={44} class="format-icon" />
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="split">
+      <h2>{c.approach.stepsTitle}</h2>
+      <a class="link-arrow" href={route('approach', lang)}>{c.cta.approach}</a>
+    </div>
+    <Steps lang={lang} />
+    <p class="note disclaimer">{c.disclaimer}</p>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .top {
+    align-items: start;
+  }
+  .h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  }
+  .format {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+  .format h3 {
+    font-size: 1.5rem;
+    margin-top: 1.2rem;
+  }
+  .format p {
+    margin: 0;
+  }
+  .format :global(.format-icon) {
+    color: var(--accent);
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 3rem;
+    margin-bottom: 3rem;
+  }
+  .split h2 {
+    margin: 0;
+  }
+  .disclaimer {
+    margin-top: 3rem;
+    max-width: 52rem;
+  }
+  @media (max-width: 860px) {
+    .format {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

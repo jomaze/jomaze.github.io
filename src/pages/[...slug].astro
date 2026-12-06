@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../views/Home.astro';
+import Practice from '../views/Practice.astro';
+import Media from '../views/Media.astro';
+import About from '../views/About.astro';
+import Approach from '../views/Approach.astro';
+import Workshops from '../views/Workshops.astro';
+import FeesPage from '../views/FeesPage.astro';
+import FaqPage from '../views/FaqPage.astro';
+import Contact from '../views/Contact.astro';
+import Legal from '../views/Legal.astro';
+import { t } from '../i18n';
+import { LANGS, ROUTES, type Lang, type PageKey } from '../i18n/routes';
+
+export function getStaticPaths() {
+  return (Object.keys(ROUTES) as PageKey[]).flatMap((page) =>
+    LANGS.map((lang) => {
+      const path = ROUTES[page][lang].replace(/^\/|\/$/g, '');
+      return { params: { slug: path || undefined }, props: { page, lang } };
+    }),
+  );
+}
+
+interface Props {
+  page: PageKey;
+  lang: Lang;
+}
+const { page, lang } = Astro.props;
+const c = t(lang);
+
+const meta: Record<PageKey, { title: string; description: string }> = {
+  home: { title: c.home.title, description: c.meta.description },
+  practice: { title: c.practicePage.title, description: c.practicePage.description },
+  media: { title: c.mediaPage.title, description: c.mediaPage.description },
+  about: { title: c.about.title, description: c.about.description },
+  approach: { title: c.approach.title, description: c.approach.description },
+  workshops: { title: c.workshops.title, description: c.workshops.description },
+  fees: { title: c.fees.title, description: c.fees.description },
+  faq: { title: c.faq.title, description: c.faq.description },
+  contact: { title: c.contact.title, description: c.contact.description },
+  terms: { title: c.legal.terms.title, description: c.legal.terms.description },
+  recordings: { title: c.legal.recordings.title, description: c.legal.recordings.description },
+  privacy: { title: c.legal.privacy.title, description: c.legal.privacy.description },
+  impressum: { title: c.legal.impressum.title, description: c.legal.impressum.description },
+};
+const legal = page === 'terms' || page === 'recordings' || page === 'privacy' || page === 'impressum';
+---
+<Base lang={lang} page={page} title={meta[page].title} description={meta[page].description}>
+  {page === 'home' && <Home lang={lang} />}
+  {page === 'practice' && <Practice lang={lang} />}
+  {page === 'media' && <Media lang={lang} />}
+  {page === 'about' && <About lang={lang} />}
+  {page === 'approach' && <Approach lang={lang} />}
+  {page === 'workshops' && <Workshops lang={lang} />}
+  {page === 'fees' && <FeesPage lang={lang} />}
+  {page === 'faq' && <FaqPage lang={lang} />}
+  {page === 'contact' && <Contact lang={lang} />}
+  {legal && <Legal lang={lang} doc={page} />}
+</Base>

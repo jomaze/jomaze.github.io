@@ -1,0 +1,314 @@
+---
+import Logo from './Logo.astro';
+import { t, bookingHref } from '../i18n';
+import { route, type Lang, type PageKey } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const c = t(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+
+const services: { key: PageKey; label: string }[] = [
+  { key: 'practice', label: c.nav.practice },
+  { key: 'media', label: c.nav.media },
+  { key: 'workshops', label: c.nav.workshops },
+];
+const main: { key: PageKey; label: string }[] = [
+  { key: 'about', label: c.nav.about },
+  { key: 'approach', label: c.nav.approach },
+  { key: 'fees', label: c.nav.fees },
+  { key: 'faq', label: c.nav.faqShort },
+  { key: 'contact', label: c.nav.contactShort },
+];
+const inServices = services.some((s) => s.key === page);
+---
+<header class="site-header">
+  <a class="skip-link" href="#main">{c.nav.skip}</a>
+  <div class="container bar">
+    <Logo href={route('home', lang)} label={`Jomaze · ${c.nav.home}`} />
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-label">{c.nav.menu}</span>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label={c.nav.menu}>
+      <ul class="nav-list">
+        <li class="has-sub">
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services" aria-current={inServices ? 'true' : undefined}>
+            {c.nav.services}
+            <svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+          <ul class="sub" id="sub-services">
+            {services.map((s) => (
+              <li><a href={route(s.key, lang)} aria-current={s.key === page ? 'page' : undefined}>{s.label}</a></li>
+            ))}
+          </ul>
+        </li>
+        {main.map((m) => (
+          <li><a href={route(m.key, lang)} aria-current={m.key === page ? 'page' : undefined}>{m.label}</a></li>
+        ))}
+      </ul>
+      <div class="nav-actions">
+        <a class="lang" href={route(page, other)} hreflang={other} lang={other}>
+          <span aria-hidden="true">{lang === 'es' ? 'ES' : 'EN'} / <strong>{other.toUpperCase()}</strong></span>
+          <span class="visually-hidden">{c.nav.langSwitch}</span>
+        </a>
+        <a class="btn btn--primary btn-sm" href={bookingHref(lang)}>{lang === 'es' ? 'Reservar' : 'Book'}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    header?.classList.toggle('is-open', !open);
+    document.documentElement.classList.toggle('no-scroll', !open);
+  });
+  header?.querySelectorAll<HTMLButtonElement>('.sub-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    header?.querySelectorAll('.sub-toggle[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    if (header?.classList.contains('is-open')) toggle?.click();
+  });
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+    header?.querySelectorAll('.has-sub').forEach((li) => {
+      if (!li.contains(target)) li.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 1.6rem;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.7rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-list a,
+  .sub-toggle {
+    font-family: var(--font-display);
+    font-size: 1.06rem;
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0.3rem 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+  }
+  .nav-list > li > a::after,
+  .sub-toggle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav-list > li > a:hover::after,
+  .nav-list > li > a[aria-current='page']::after,
+  .sub-toggle[aria-current='true']::after,
+  .sub-toggle:hover::after {
+    transform: scaleX(1);
+  }
+  .sub-toggle::after {
+    right: 1.1rem;
+  }
+  .has-sub {
+    position: relative;
+  }
+  .sub {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: -1.4rem;
+    min-width: 19rem;
+    list-style: none;
+    margin: 0;
+    padding: 1rem 0;
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+  .sub a {
+    display: block;
+    padding: 0.55rem 1.4rem;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+  .sub a:hover,
+  .sub a[aria-current='page'] {
+    color: var(--accent-deep);
+    background: var(--surface);
+  }
+  .has-sub:hover .sub,
+  .has-sub:focus-within .sub,
+  .sub-toggle[aria-expanded='true'] + .sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .sub-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .lang {
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .lang strong {
+    color: var(--ink);
+  }
+  .lang:hover strong {
+    color: var(--accent-deep);
+  }
+  .btn-sm {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+  }
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.7rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    padding: 0.4rem;
+  }
+  .burger {
+    display: grid;
+    gap: 5px;
+    width: 24px;
+  }
+  .burger span {
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  @media (max-width: 1080px) {
+    .menu-toggle {
+      display: inline-flex;
+      position: relative;
+      z-index: 2;
+    }
+    .nav {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 2rem;
+      padding: 6.5rem var(--gutter) 3rem;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+    .is-open .nav {
+      opacity: 1;
+      visibility: visible;
+    }
+    .is-open .burger span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+    .is-open .burger span:nth-child(2) {
+      opacity: 0;
+    }
+    .is-open .burger span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+    .is-open :global(.logo) {
+      position: relative;
+      z-index: 2;
+    }
+    .nav-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.1rem;
+    }
+    .nav-list a,
+    .sub-toggle {
+      font-size: 1.7rem;
+    }
+    .sub-toggle svg {
+      display: none;
+    }
+    .sub {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      background: none;
+      padding: 0.5rem 0 0 1rem;
+      min-width: 0;
+    }
+    .sub a {
+      font-size: 1rem;
+      padding: 0.35rem 0;
+    }
+    .sub a:hover {
+      background: none;
+    }
+    .nav-actions {
+      flex-wrap: wrap;
+    }
+  }
+</style>

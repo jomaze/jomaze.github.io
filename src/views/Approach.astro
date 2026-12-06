@@ -1,0 +1,40 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Sprig from '../components/art/Sprig.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t } from '../i18n';
+import type { Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const a = c.approach;
+---
+<PageHero eyebrow={a.eyebrow} title={a.h1} lead={a.intro}>
+  <Sprig slot="art" blob="var(--blob-blue)" class="approach-art" />
+</PageHero>
+
+<section class="section section--surface">
+  <div class="container">
+    <h2>{a.stepsTitle}</h2>
+    <div class="steps-wrap"><Steps lang={lang} /></div>
+    <p class="note disclaimer">{c.disclaimer}</p>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  :global(.approach-art) {
+    max-width: 260px;
+    margin-left: auto;
+  }
+  .steps-wrap {
+    margin-top: 3rem;
+  }
+  .disclaimer {
+    margin-top: 3.5rem;
+    max-width: 52rem;
+  }
+</style>

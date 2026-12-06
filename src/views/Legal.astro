@@ -1,0 +1,43 @@
+---
+import PageHero from '../components/PageHero.astro';
+import { t } from '../i18n';
+import type { Lang } from '../i18n/routes';
+import { SITE } from '../config';
+
+type LegalKey = 'terms' | 'recordings' | 'privacy' | 'impressum';
+interface Props {
+  lang: Lang;
+  doc: LegalKey;
+}
+const { lang, doc } = Astro.props;
+const c = t(lang);
+
+const docs = import.meta.glob<{ Content: any }>('../content/legal/*/*.md', { eager: true });
+const mod = docs[`../content/legal/${lang}/${doc}.md`];
+if (!mod) throw new Error(`Missing legal text: ${lang}/${doc}.md`);
+const { Content } = mod;
+const needsReview = SITE.draft;
+---
+<PageHero eyebrow={c.footer.legal} title={c.legal[doc].title} />
+
+<section class="section section--surface legal">
+  <div class="narrow">
+    {needsReview && <p class="note note--draft">{c.draftNote}</p>}
+    {c.legal[doc].intro && <p class="legal-intro"><em>{c.legal[doc].intro}</em></p>}
+    <div class="prose" lang={doc === 'impressum' ? 'de' : undefined}>
+      <Content />
+    </div>
+  </div>
+</section>
+
+<style>
+  .legal {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+  .note--draft {
+    margin-bottom: 2.5rem;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+</style>

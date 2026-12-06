@@ -1,0 +1,154 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Sprig from '../components/art/Sprig.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t } from '../i18n';
+import type { Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const a = c.about;
+---
+<PageHero eyebrow={a.eyebrow} title={a.h1} lead={a.role}>
+  <Sprig slot="art" blob="var(--blob-peach)" class="about-art" />
+</PageHero>
+
+<section class="section section--surface">
+  <div class="container story">
+    <div class="prose">
+      {a.bio.map((p) => <p>{p}</p>)}
+    </div>
+    <aside class="journey-wrap" aria-labelledby="journey-title">
+      <h2 id="journey-title" class="journey-title">{a.journeyTitle}</h2>
+      <ol class="journey">
+        {a.journey.map(([place, note]) => (
+          <li>
+            <span class="place">{place}</span>
+            <span class="what">{note}</span>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="narrow">
+    <blockquote class="quote">{a.quote}</blockquote>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container cv">
+    <div>
+      <h2>{a.educationTitle}</h2>
+      <ul class="cv-list">{a.education.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div>
+      <h2>{a.experienceTitle}</h2>
+      <ul class="cv-list">{a.experience.map((x) => <li>{x}</li>)}</ul>
+      <h2 class="lang-title">{a.languagesTitle}</h2>
+      <p>{a.languages}</p>
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  :global(.about-art) {
+    max-width: 260px;
+    margin-left: auto;
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .journey-wrap {
+    position: sticky;
+    top: 2rem;
+    background: var(--bg);
+    padding: 2.2rem 2rem;
+  }
+  .journey-title {
+    font-size: 1.6rem;
+    margin-bottom: 1.6rem;
+  }
+  .journey {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.6rem;
+    position: relative;
+  }
+  .journey::before {
+    content: '';
+    position: absolute;
+    left: 0.32rem;
+    top: 0.6rem;
+    bottom: 0.9rem;
+    border-left: 2px dotted var(--accent);
+  }
+  .journey li {
+    position: relative;
+    display: grid;
+    padding-bottom: 1.15rem;
+  }
+  .journey li::before {
+    content: '';
+    position: absolute;
+    left: -1.6rem;
+    top: 0.45rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .journey li:last-child::before {
+    background: var(--accent);
+  }
+  .place {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .what {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .cv {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .cv h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+  }
+  .cv-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+  }
+  .cv-list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+  .lang-title {
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 900px) {
+    .story,
+    .cv {
+      grid-template-columns: 1fr;
+    }
+    .journey-wrap {
+      position: static;
+    }
+  }
+</style>

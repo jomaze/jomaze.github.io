@@ -1,0 +1,268 @@
+---
+import Camera from '../components/art/Camera.astro';
+import Sprig from '../components/art/Sprig.astro';
+import Icon from '../components/Icon.astro';
+import AreaCards from '../components/AreaCards.astro';
+import Steps from '../components/Steps.astro';
+import Fees from '../components/Fees.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, bookingHref } from '../i18n';
+import { route, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang);
+const h = c.home;
+const verbIcons = ['compass', 'question', 'ear', 'phi'] as const;
+const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
+---
+<section class="hero">
+  <div class="container grid-2 hero-grid">
+    <div class="above">
+      <span class="eyebrow">{h.eyebrow}</span>
+      <h1>{h.h1}</h1>
+      <p class="lead">{h.lead}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={bookingHref(lang)}>{c.cta.book}</a>
+        <a class="btn btn--ghost" href="#areas">{c.cta.explore}</a>
+      </div>
+    </div>
+    <div class="hero-art above">
+      <Camera />
+    </div>
+  </div>
+</section>
+
+<section class="section intro">
+  <div class="narrow center">
+    <span class="eyebrow">{h.introEyebrow}</span>
+    <h2>{h.introTitle}</h2>
+    {h.intro.map((p) => <p class="lead">{p}</p>)}
+  </div>
+  <ul class="container verbs" role="list">
+    {h.verbs.map((v, i) => (
+      <li class="card verb">
+        <Icon name={verbIcons[i]} class="verb-icon" />
+        <span class="display">{v}</span>
+        <span class="dots" aria-hidden="true">•••</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="section section--surface" id="areas">
+  <div class="container">
+    <div class="center head">
+      <span class="eyebrow">{h.areasEyebrow}</span>
+      <h2>{h.areasTitle}</h2>
+    </div>
+    <AreaCards lang={lang} />
+  </div>
+</section>
+
+<section class="section about">
+  <div class="container grid-2">
+    <div>
+      <span class="eyebrow">{h.aboutEyebrow}</span>
+      <h2>{h.aboutTitle}</h2>
+      <p class="lead">{h.aboutText}</p>
+      <a class="link-arrow" href={route('about', lang)}>{c.cta.about}</a>
+    </div>
+    <blockquote class="quote">{h.aboutQuote}</blockquote>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="head split">
+      <div>
+        <span class="eyebrow">{h.approachEyebrow}</span>
+        <h2>{h.approachTitle}</h2>
+      </div>
+      <a class="link-arrow" href={route('approach', lang)}>{c.cta.approach}</a>
+    </div>
+    <Steps lang={lang} />
+    <p class="note disclaimer">{c.disclaimer}</p>
+  </div>
+</section>
+
+<section class="section workshops">
+  <div class="container grid-2">
+    <div>
+      <span class="eyebrow">{h.workshopsEyebrow}</span>
+      <h2>{h.workshopsTitle}</h2>
+      <p class="lead">{c.workshops.intro}</p>
+      <div class="btn-row">
+        <a class="btn btn--dark" href={route('workshops', lang)}>{c.cta.workshops}</a>
+      </div>
+    </div>
+    <ul class="topics" role="list">
+      {c.workshops.topics.map((topic, i) => (
+        <li>
+          <Icon name={topicIcons[i]} size={40} class="topic-icon" />
+          <span>{topic}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="center head">
+      <span class="eyebrow">{h.feesEyebrow}</span>
+      <h2>{h.feesTitle}</h2>
+    </div>
+    <Fees lang={lang} />
+    <p class="center more-fees"><a class="link-arrow" href={route('fees', lang)}>{c.cta.fees}</a></p>
+  </div>
+</section>
+
+<section class="section faq-section">
+  <div class="container grid-2 faq-grid">
+    <div>
+      <span class="eyebrow">{h.faqEyebrow}</span>
+      <h2>{h.faqTitle}</h2>
+      <Faq lang={lang} limit={4} />
+      <p class="all-faq"><a class="link-arrow" href={route('faq', lang)}>{c.cta.allFaq}</a></p>
+    </div>
+    <Sprig class="faq-art" blob="var(--blob-sand)" />
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem);
+  }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .hero h1 {
+    font-size: clamp(2.7rem, 5.6vw, 5rem);
+  }
+  .hero .lead {
+    max-width: 38rem;
+  }
+  .hero-art {
+    max-width: 520px;
+    justify-self: end;
+    width: 100%;
+  }
+  .head {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+  }
+  .split h2 {
+    margin-bottom: 0;
+  }
+  .intro .narrow {
+    max-width: 760px;
+  }
+  .verbs {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+  .verb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    text-align: center;
+    padding-block: 2.8rem 2rem;
+    color: var(--accent);
+  }
+  .verb:hover {
+    transform: translateY(-4px);
+  }
+  .verb .display {
+    font-size: 1.9rem;
+    line-height: 1;
+    margin: 0;
+  }
+  .dots {
+    letter-spacing: 0.2em;
+    color: var(--line);
+    font-size: 0.8rem;
+  }
+  .verb:hover .dots {
+    color: var(--accent);
+  }
+  .about .grid-2 {
+    align-items: center;
+  }
+  .disclaimer {
+    margin-top: 3rem;
+    max-width: 52rem;
+  }
+  .topics {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .topics li {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    padding: 1.2rem 1.4rem;
+    background: var(--surface);
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .topics :global(.topic-icon) {
+    flex: none;
+    color: var(--accent);
+  }
+  .more-fees {
+    margin-top: 2.5rem;
+  }
+  .faq-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  }
+  .faq-section :global(.faq-art) {
+    max-width: 340px;
+    justify-self: center;
+  }
+  .all-faq {
+    margin-top: 2rem;
+  }
+  @media (max-width: 960px) {
+    .verbs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .hero-grid,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      max-width: 360px;
+      justify-self: center;
+    }
+    .faq-section :global(.faq-art) {
+      display: none;
+    }
+  }
+</style>

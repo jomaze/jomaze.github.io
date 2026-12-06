@@ -1,0 +1,20 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Fees from '../components/Fees.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t } from '../i18n';
+import type { Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+---
+<PageHero eyebrow={c.fees.eyebrow} title={c.fees.h1} lead={c.fees.description} />
+
+<section class="section section--surface">
+  <div class="container">
+    <Fees lang={lang} full />
+  </div>
+</section>
+
+<CtaBand lang={lang} />

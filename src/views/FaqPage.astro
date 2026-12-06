@@ -1,0 +1,54 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Sprig from '../components/art/Sprig.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t } from '../i18n';
+import type { Lang } from '../i18n/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faq.items.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+<PageHero eyebrow={c.faq.eyebrow} title={c.faq.h1} />
+
+<section class="section section--surface">
+  <div class="container grid-2 faq-grid">
+    <Faq lang={lang} />
+    <Sprig class="faq-art" blob="var(--blob-pink)" />
+  </div>
+</section>
+
+<CtaBand lang={lang} />
+
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+<style>
+  .faq-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: start;
+  }
+  :global(.faq-art) {
+    max-width: 280px;
+    justify-self: center;
+    position: sticky;
+    top: 2rem;
+  }
+  @media (max-width: 860px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+    :global(.faq-art) {
+      display: none;
+    }
+  }
+</style>

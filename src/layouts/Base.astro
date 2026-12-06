@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config';
+import { t } from '../i18n';
+import { LANGS, ROUTES, DEFAULT_LANG, type Lang, type PageKey } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
+}
+const { lang, page, title, description } = Astro.props;
+const c = t(lang);
+const fullTitle = page === 'home' ? title : `${title} · Jomaze`;
+const canonical = new URL(ROUTES[page][lang], SITE.url).href;
+const ogImage = new URL('/og-image.png', SITE.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Jomaze',
+  description: c.meta.description,
+  url: new URL(ROUTES.home[lang], SITE.url).href,
+  email: SITE.email,
+  image: ogImage,
+  founder: {
+    '@type': 'Person',
+    name: SITE.person,
+    jobTitle: lang === 'es' ? 'Consultora filosófica' : 'Philosophical consultant',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.locality,
+    addressRegion: SITE.region,
+    addressCountry: SITE.country,
+  },
+  areaServed: ['DE', 'MX', 'Worldwide'],
+  availableLanguage: ['es', 'en'],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {SITE.draft && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(ROUTES[page][l], SITE.url).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(ROUTES[page][DEFAULT_LANG], SITE.url).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f4ebd7" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jomaze" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_GB' : 'es_MX'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {page === 'home' && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <Header lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

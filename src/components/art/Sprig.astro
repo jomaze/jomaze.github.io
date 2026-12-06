@@ -1,0 +1,15 @@
+---
+/** Decorative leaf sprig over a coloured blob, echoing jomaze.de's illustrations. */
+interface Props { class?: string; blob?: string; flip?: boolean }
+const { class: className, blob = 'var(--blob-sand)', flip = false } = Astro.props;
+---
+<svg class={className} viewBox="0 0 240 320" aria-hidden="true" style={flip ? 'transform:scaleX(-1)' : undefined}>
+  <path fill={blob} d="M60 190c-4-52 40-96 92-96 50 0 86 44 78 94-8 52-54 86-100 82-40-4-68-36-70-80Z" />
+  <g fill="none" stroke="#2b241c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 312c-4-82 4-170 30-292" />
+    <path d="M111 262c-34-8-56-30-60-62 32 4 54 28 60 62ZM51 200c22 22 40 42 60 62" />
+    <path d="M114 214c32-12 50-38 50-70-30 8-48 34-50 70ZM164 144c-16 26-32 48-50 70" />
+    <path d="M120 162c-30-10-48-34-50-64 30 6 48 30 50 64ZM70 98c18 22 34 42 50 64" />
+    <path d="M128 112c28-14 42-40 40-68-28 10-40 36-40 68ZM168 44c-12 24-26 46-40 68" />
+  </g>
+</svg>
