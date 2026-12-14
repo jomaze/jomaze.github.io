@@ -2,8 +2,7 @@
 import Camera from '../components/art/Camera.astro';
 import Sprig from '../components/art/Sprig.astro';
 import Icon from '../components/Icon.astro';
-import AreaCards from '../components/AreaCards.astro';
-import Steps from '../components/Steps.astro';
+import Doors from '../components/Doors.astro';
 import Fees from '../components/Fees.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -16,7 +15,6 @@ interface Props {
 const { lang } = Astro.props;
 const c = t(lang);
 const h = c.home;
-const verbIcons = ['compass', 'question', 'ear', 'phi'] as const;
 const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
 ---
 <section class="hero">
@@ -27,7 +25,7 @@ const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
       <p class="lead">{h.lead}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href={bookingHref(lang)}>{c.cta.book}</a>
-        <a class="btn btn--ghost" href="#areas">{c.cta.explore}</a>
+        <a class="btn btn--ghost" href="#how">{h.howLink}</a>
       </div>
     </div>
     <div class="hero-art above">
@@ -36,56 +34,58 @@ const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
   </div>
 </section>
 
-<section class="section intro">
-  <div class="narrow center">
-    <span class="eyebrow">{h.introEyebrow}</span>
-    <h2>{h.introTitle}</h2>
-    {h.intro.map((p) => <p class="lead">{p}</p>)}
-  </div>
-  <ul class="container verbs" role="list">
-    {h.verbs.map((v, i) => (
-      <li class="card verb">
-        <Icon name={verbIcons[i]} class="verb-icon" />
-        <span class="display">{v}</span>
-        <span class="dots" aria-hidden="true">•••</span>
-      </li>
-    ))}
-  </ul>
-</section>
-
-<section class="section section--surface" id="areas">
+<section class="section section--surface" id="for-you">
   <div class="container">
     <div class="center head">
-      <span class="eyebrow">{h.areasEyebrow}</span>
-      <h2>{h.areasTitle}</h2>
+      <span class="eyebrow">{h.forEyebrow}</span>
+      <h2>{h.forTitle}</h2>
     </div>
-    <AreaCards lang={lang} />
+    <Doors lang={lang} />
   </div>
 </section>
 
-<section class="section about">
+<section class="section how" id="how">
+  <div class="container">
+    <div class="head split">
+      <div>
+        <span class="eyebrow">{h.howEyebrow}</span>
+        <h2>{h.howTitle}</h2>
+      </div>
+      <a class="link-arrow" href={route('approach', lang)}>{c.cta.approach}</a>
+    </div>
+    <ol class="how-steps">
+      {h.howSteps.map(([title, text], i) => (
+        <li>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <dl class="is-isnt">
+      <div class="is">
+        <dt>{h.isLabel}</dt>
+        <dd>{h.is}</dd>
+      </div>
+      <div class="isnt">
+        <dt>{h.isntLabel}</dt>
+        <dd>{h.isnt}</dd>
+      </div>
+    </dl>
+    <p class="note disclaimer">{c.disclaimer}</p>
+  </div>
+</section>
+
+<section class="section section--surface about">
   <div class="container grid-2">
     <div>
       <span class="eyebrow">{h.aboutEyebrow}</span>
       <h2>{h.aboutTitle}</h2>
       <p class="lead">{h.aboutText}</p>
+      <p class="lead">{h.aboutMigration}</p>
       <a class="link-arrow" href={route('about', lang)}>{c.cta.about}</a>
     </div>
     <blockquote class="quote">{h.aboutQuote}</blockquote>
-  </div>
-</section>
-
-<section class="section section--surface">
-  <div class="container">
-    <div class="head split">
-      <div>
-        <span class="eyebrow">{h.approachEyebrow}</span>
-        <h2>{h.approachTitle}</h2>
-      </div>
-      <a class="link-arrow" href={route('approach', lang)}>{c.cta.approach}</a>
-    </div>
-    <Steps lang={lang} />
-    <p class="note disclaimer">{c.disclaimer}</p>
   </div>
 </section>
 
@@ -133,7 +133,7 @@ const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
   </div>
 </section>
 
-<CtaBand lang={lang} />
+<CtaBand lang={lang} kicker={h.closingKicker} title={h.closingTitle} text={h.closingText} />
 
 <style>
   .hero {
@@ -145,7 +145,8 @@ const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
   .hero h1 {
-    font-size: clamp(2.7rem, 5.6vw, 5rem);
+    font-size: clamp(2.3rem, 4.3vw, 3.9rem);
+    line-height: 1.08;
   }
   .hero .lead {
     max-width: 38rem;
@@ -168,47 +169,75 @@ const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
   .split h2 {
     margin-bottom: 0;
   }
-  .intro .narrow {
-    max-width: 760px;
-  }
-  .verbs {
+  .how-steps {
     list-style: none;
     padding: 0;
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.6rem;
-  }
-  .verb {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.2rem;
-    text-align: center;
-    padding-block: 2.8rem 2rem;
-    color: var(--accent);
-  }
-  .verb:hover {
-    transform: translateY(-4px);
-  }
-  .verb .display {
-    font-size: 1.9rem;
-    line-height: 1;
     margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
   }
-  .dots {
-    letter-spacing: 0.2em;
-    color: var(--line);
-    font-size: 0.8rem;
+  .how-steps li {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.4rem;
   }
-  .verb:hover .dots {
+  .how-steps .num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 300;
+    line-height: 1;
     color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .how-steps h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .how-steps p {
+    margin: 0;
+    line-height: 1.7;
+  }
+  .how-steps li:last-child {
+    border-top-color: var(--accent);
+    border-top-width: 3px;
+    padding-top: calc(1.4rem - 2px);
+  }
+  .is-isnt {
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .is-isnt > div {
+    padding: 1.4rem 1.6rem;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+  }
+  .is-isnt .isnt {
+    border-left-color: var(--line);
+  }
+  .is-isnt dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .is-isnt dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--ink);
   }
   .about .grid-2 {
     align-items: center;
   }
   .disclaimer {
-    margin-top: 3rem;
+    margin-top: 1.5rem;
     max-width: 52rem;
   }
   .topics {
@@ -247,9 +276,10 @@ const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
   .all-faq {
     margin-top: 2rem;
   }
-  @media (max-width: 960px) {
-    .verbs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 900px) {
+    .how-steps,
+    .is-isnt {
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 860px) {
@@ -258,7 +288,7 @@ const topicIcons = ['music', 'film', 'eye', 'ear'] as const;
       grid-template-columns: 1fr;
     }
     .hero-art {
-      max-width: 360px;
+      max-width: 260px;
       justify-self: center;
     }
     .faq-section :global(.faq-art) {

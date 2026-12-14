@@ -1,0 +1,93 @@
+---
+/**
+ * "Does this sound familiar?": one door per audience. Each names the visitor's
+ * situations in their own words, says what Jomaze does about them and links to
+ * the service page.
+ */
+import Dialogue from './art/Dialogue.astro';
+import Screen from './art/Screen.astro';
+import { t } from '../i18n';
+import { route, type Lang, type PageKey } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang);
+const [adults, parents] = c.home.doors;
+const doors: { door: typeof adults; page: PageKey; link: string; Art: typeof Dialogue }[] = [
+  { door: adults, page: 'practice', link: c.areas.practice.title, Art: Dialogue },
+  { door: parents, page: 'media', link: c.areas.media.title, Art: Screen },
+];
+---
+<div class="doors">
+  {doors.map(({ door, page, link, Art }) => (
+    <article class="card door">
+      <Art class="door-art" />
+      <h3>{door.title}</h3>
+      <ul class="situations" role="list">
+        {door.situations.map((s) => <li>{s}</li>)}
+      </ul>
+      <p class="help">{door.help}</p>
+      <a class="link-arrow more" href={route(page, lang)}>{link}</a>
+    </article>
+  ))}
+</div>
+
+<style>
+  .doors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+  }
+  .door {
+    display: flex;
+    flex-direction: column;
+  }
+  .door :global(.door-art) {
+    width: min(220px, 60%);
+    margin: 0 auto 1.6rem;
+  }
+  h3 {
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    margin-bottom: 1.2rem;
+  }
+  .situations {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.6rem;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .situations li {
+    position: relative;
+    padding-left: 1.9rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .situations li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.95rem;
+    height: 0.5rem;
+    border-left: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(-45deg);
+  }
+  .help {
+    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
+    margin-bottom: 1.8rem;
+  }
+  .more {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  @media (max-width: 860px) {
+    .doors {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

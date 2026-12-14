@@ -8,7 +8,7 @@ export const es = {
     siteName: 'Jomaze',
     tagline: 'Filosofía, narrativa y pensamiento crítico',
     description:
-      'Consultoría filosófica, diálogo y alfabetización mediática con Josefina Mata Zetina. Sesiones online en español e inglés y workshops en Múnich y alrededores.',
+      'Consultoría filosófica online en español e inglés para personas adultas que viven entre culturas, y acompañamiento en alfabetización mediática para madres, padres y educadores. Con Josefina Mata Zetina. Primera conversación gratuita de 20 minutos.',
   },
 
   nav: {
@@ -32,7 +32,7 @@ export const es = {
   },
 
   cta: {
-    book: 'Reservar una conversación inicial',
+    book: 'Reservar una conversación gratuita de 20 minutos',
     explore: 'Explorar los servicios',
     workshops: 'Ver próximos workshops',
     write: 'Escribir a Josefina',
@@ -69,28 +69,54 @@ export const es = {
     'Borrador: este texto está pendiente de revisión legal y de completar los datos marcados entre corchetes.',
 
   home: {
-    title: 'Jomaze · Filosofía, narrativa y pensamiento crítico',
+    title: 'Jomaze · Consultoría filosófica para vivir entre culturas',
     eyebrow: 'Filosofía, narrativa y pensamiento crítico',
-    h1: 'Pensar de otra manera cambia la forma en que habitamos el mundo.',
+    h1: 'Vivir entre culturas abre grandes preguntas. No tienes que pensarlas a solas.',
     lead:
-      'Jomaze es un espacio de consultoría filosófica, diálogo y alfabetización mediática. Acompaño a personas adultas —especialmente a mexicanos que construyen su vida fuera de México— a explorar preguntas, experiencias y decisiones desde nuevas perspectivas.',
-    introEyebrow: 'Narrativa y mirada',
-    introTitle: 'Filosofía, cine, narrativa y juego',
-    intro: [
-      'También trabajo con madres, padres y educadores que desean acompañar a niñas y niños en su relación con las pantallas, las imágenes, las historias y la tecnología.',
-      'A través de la filosofía, el cine, la narrativa y el juego, cultivamos el pensamiento crítico, creativo y cuidadoso.',
+      'Consultoría filosófica para personas adultas, especialmente mexicanos que construyen su vida fuera de México. En una conversación online de 90 minutos, en español o inglés, miramos una decisión, un cambio o una pregunta sobre quién eres y a dónde perteneces. No es terapia ni coaching: es un diálogo que te ayuda a ver tu situación con más claridad.',
+    howLink: 'Cómo funciona',
+    forEyebrow: 'Para quién es',
+    forTitle: '¿Te suena familiar?',
+    doors: [
+      {
+        title: 'Construyes tu vida fuera de tu país',
+        situations: [
+          'Tienes una decisión o un cambio por delante y le das vueltas sin llegar a nada claro.',
+          'Te sientes entre dos lugares, y en ninguno del todo en casa.',
+          'Tu identidad, tu idioma o tus valores se sienten distintos desde que te mudaste.',
+          'Quieres pensarlo en español, con alguien que también lo ha vivido.',
+        ],
+        help: 'Consultoría filosófica: diálogos online de 90 minutos para examinar tu pregunta, los supuestos que hay detrás y las opciones que quizá no has visto. No hace falta una historia migratoria: cualquier persona adulta con una pregunta sobre su vida es bienvenida.',
+      },
+      {
+        title: 'Crías o educas a niñas y niños rodeados de pantallas',
+        situations: [
+          'No sabes si prohibir las pantallas, permitirlas o buscar un punto medio.',
+          'Te gustaría hablar con niñas y niños sobre lo que ven, juegan y comparten.',
+          'Buscas herramientas para cultivar pensamiento crítico y creativo en casa o en el aula.',
+        ],
+        help: 'Acompañamiento y workshops que usan filosofía para niños, cine y narrativa para entender cómo funcionan las imágenes y las plataformas, y para conversar sobre ellas.',
+      },
     ],
-    verbs: ['Explora.', 'Pregunta.', 'Escucha.', 'Piensa.'],
-    areasEyebrow: 'Líneas de trabajo',
-    areasTitle: 'Dos espacios para pensar',
+    howEyebrow: 'Cómo funciona',
+    howTitle: 'De tu pregunta a una mirada más clara',
+    howSteps: [
+      ['Conversación inicial gratuita de 20 minutos', 'Hablamos de tu pregunta y valoramos si este espacio es adecuado para ti.'],
+      ['Diálogo de 90 minutos, online', 'Delimitamos tu pregunta y la examinamos con preguntas, experimentos mentales, narrativas y cine.'],
+      ['Lo que te llevas', 'Una pregunta más clara, los supuestos que hay detrás y nuevas maneras de mirar tu situación. Tú decides si continuar y cuándo.'],
+    ],
+    isLabel: 'Es',
+    is: 'Un diálogo estructurado con alguien que piensa contigo, desde la filosofía.',
+    isntLabel: 'No es',
+    isnt: 'Terapia, diagnóstico ni coaching con respuestas prefabricadas.',
     aboutEyebrow: 'Sobre mí',
     aboutTitle: 'Josefina Mata Zetina',
     aboutText:
       'Consultora filosófica, cineasta y especialista en Gender and Media. Mi trayectoria académica y profesional se ha desarrollado entre México, España, Estados Unidos, Reino Unido y Alemania. Mi manera de acompañar está profundamente determinada por mis especializaciones y por mi propia experiencia de vivir entre culturas.',
+    aboutMigration:
+      'He vivido la migración en primera persona, en cinco países. Esa experiencia marca la manera en que escucho a quienes construyen su vida entre culturas.',
     aboutQuote:
       'Mi intención es ayudar a adultos, familias y comunidades a convertirse en participantes conscientes de las narrativas que habitan y del futuro que contribuyen a construir.',
-    approachEyebrow: 'Metodología',
-    approachTitle: 'Un proceso basado en el diálogo filosófico',
     workshopsEyebrow: 'Workshops',
     workshopsTitle: 'Encuentros filosóficos temáticos',
     feesEyebrow: 'Tarifas',
@@ -98,6 +124,9 @@ export const es = {
     faqEyebrow: 'Preguntas frecuentes',
     faqTitle: 'Antes de empezar',
     contactTitle: '¿Te gustaría explorar una pregunta, participar en un workshop o proponer una colaboración?',
+    closingKicker: 'Pensar de otra manera cambia la forma en que habitamos el mundo.',
+    closingTitle: '¿Hay una pregunta a la que vuelves una y otra vez?',
+    closingText: 'Empieza con una conversación inicial gratuita de 20 minutos.',
   },
 
   areas: {
