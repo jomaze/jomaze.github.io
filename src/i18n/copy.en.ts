@@ -10,7 +10,7 @@ export const en: Copy = {
     siteName: 'Jomaze',
     tagline: 'Philosophy, Storytelling & Critical Thinking',
     description:
-      'Philosophical counselling, dialogue and media literacy with Josefina Mata Zetina. Online sessions in Spanish and English, and in-person workshops in and around Munich.',
+      'Online philosophical counselling in Spanish and English for adults living between cultures, and media-literacy guidance for parents and educators. With Josefina Mata Zetina. Free 20-minute first conversation.',
   },
 
   nav: {
@@ -34,7 +34,7 @@ export const en: Copy = {
   },
 
   cta: {
-    book: 'Book an introductory conversation',
+    book: 'Book a free 20-minute conversation',
     explore: 'Explore services',
     workshops: 'View upcoming workshops',
     write: 'Contact Josefina',
@@ -71,28 +71,54 @@ export const en: Copy = {
     'Draft: this text is pending legal review and completion of the details shown in square brackets.',
 
   home: {
-    title: 'Jomaze · Philosophy, Storytelling & Critical Thinking',
+    title: 'Jomaze · Philosophical counselling for life between cultures',
     eyebrow: 'Philosophy, Storytelling & Critical Thinking',
-    h1: 'Thinking differently changes the way we inhabit the world.',
+    h1: 'Living between cultures raises big questions. You don’t have to think them through alone.',
     lead:
-      'Jomaze is a space for philosophical counselling, dialogue and media literacy. I accompany adults —particularly Mexicans building their lives outside Mexico— as they explore questions, experiences and decisions from new perspectives.',
-    introEyebrow: 'Narrative & perspective',
-    introTitle: 'Philosophy, film, storytelling and play',
-    intro: [
-      'I also work with parents and educators who want to support children in their relationship with screens, images, stories and technology.',
-      'Through philosophy, film, storytelling and play, we nurture critical, creative and caring thinking.',
+      'Philosophical counselling for adults, especially Mexicans building a life outside Mexico. In a 90-minute online conversation, in Spanish or English, we look at a decision, a change, or a question about who you are and where you belong. Not therapy and not coaching: a dialogue that helps you see your situation more clearly.',
+    howLink: 'How it works',
+    forEyebrow: 'Who it’s for',
+    forTitle: 'Does this sound familiar?',
+    doors: [
+      {
+        title: 'You are building a life outside your home country',
+        situations: [
+          'You face a decision or a change and keep going round in circles.',
+          'You feel between two places, and not fully at home in either.',
+          'Your identity, language or values feel different since you moved.',
+          'You want to think it through in Spanish, with someone who has lived it too.',
+        ],
+        help: 'Philosophical counselling: 90-minute online dialogues to examine your question, the assumptions behind it and the options you may not have seen. No migration story needed: any adult with a question about their life is welcome.',
+      },
+      {
+        title: 'You raise or teach children in a world of screens',
+        situations: [
+          'You are unsure whether to ban screens, allow them, or find a middle way.',
+          'You would like to talk with children about what they watch, play and share.',
+          'You want tools to grow critical and creative thinking at home or in class.',
+        ],
+        help: 'Guidance and workshops that use philosophy for children, film and storytelling to understand how images and platforms work, and to talk about them together.',
+      },
     ],
-    verbs: ['Explore.', 'Question.', 'Listen.', 'Think.'],
-    areasEyebrow: 'Areas of practice',
-    areasTitle: 'Two spaces for thinking',
+    howEyebrow: 'How it works',
+    howTitle: 'From your question to a clearer view',
+    howSteps: [
+      ['Free 20-minute conversation', 'We talk about your question and see whether this space is right for you.'],
+      ['90-minute dialogue, online', 'We frame your question and examine it through questions, thought experiments, stories and film.'],
+      ['What you leave with', 'A clearer question, the assumptions behind it, and new ways of looking at your situation. You decide whether and when to continue.'],
+    ],
+    isLabel: 'It is',
+    is: 'A structured dialogue with someone who thinks alongside you, rooted in philosophy.',
+    isntLabel: 'It isn’t',
+    isnt: 'Therapy, diagnosis, or coaching with ready-made answers.',
     aboutEyebrow: 'About',
     aboutTitle: 'Josefina Mata Zetina',
     aboutText:
       'Philosophical consultant, filmmaker and Gender and Media specialist. My academic and professional path has taken me across Mexico, Spain, the United States, the United Kingdom and Germany. My approach is shaped by both my areas of specialisation and my own experience of living across cultures.',
+    aboutMigration:
+      'I have lived migration myself, across five countries. That experience shapes how I listen to people building a life between cultures.',
     aboutQuote:
       'My intention is to help adults, families and communities become conscious participants in the narratives they inhabit and in the future they help shape.',
-    approachEyebrow: 'Approach',
-    approachTitle: 'A process grounded in philosophical dialogue',
     workshopsEyebrow: 'Workshops',
     workshopsTitle: 'Thematic philosophical workshops',
     feesEyebrow: 'Fees',
@@ -100,6 +126,9 @@ export const en: Copy = {
     faqEyebrow: 'FAQs',
     faqTitle: 'Before we begin',
     contactTitle: 'Would you like to explore a question, join a workshop or discuss a collaboration?',
+    closingKicker: 'Thinking differently changes the way we inhabit the world.',
+    closingTitle: 'Is there a question you keep coming back to?',
+    closingText: 'Start with a free 20-minute conversation.',
   },
 
   areas: {
